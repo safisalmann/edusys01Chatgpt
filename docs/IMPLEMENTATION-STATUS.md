@@ -27,9 +27,9 @@ Existing migration: `20261229122545_auth_profiles`.
 - New public-schema tables may not be exposed through the Data API by default. Confirm Data API exposure and grants when tables are created.
 
 ## Source integration
-- The MCQ Maker ZIP has been inspected. It is a React/TypeScript MCQ authoring app with scientific keyboard, structured math editor, question images, seven reference slots, IndexedDB persistence and JSON import/export.
+- MCQ Maker integration is explicitly cancelled by the project owner. Do not include its UI, source, dependencies or routes in EduSys.
 - The Retina OMR grader has been inspected. It uses OpenCV.js, four corner markers, six-digit coaching code, Set A-F and 100 answer bubbles. It does not read a QR code.
-- The original MCQ and OMR source files are not yet merged into this repository. Keep this status accurate until they are actually committed and tested.
+- The uploaded Retina OMR HTML has been inspected, but the scanner is not yet integrated into the React portal or connected to Supabase Storage/results. Its image calibration needs real-sheet testing.
 
 ## Non-negotiable OMR workflow
 1. Common OMR sheet contains no QR code.
@@ -37,3 +37,20 @@ Existing migration: `20261229122545_auth_profiles`.
 3. Admin supplies the exam code when uploading a batch of OMR sheet images.
 4. Scanner must return uncertain/unmatched rolls and ambiguous marks to a manual review queue.
 5. Do not publish results until review and duplicate-sheet checks pass.
+
+
+## Current remaining work (MCQ Maker excluded)
+1. Student and class management UI: staff roster, enrollment, roll numbers, approval/suspension.
+2. General question bank UI (only if retained as a basic question-bank feature; no MCQ Maker source).
+3. Online exam authoring, assignment, student exam screen, autosave, timer and server-side grading.
+4. Offline exam JSON import, exam-code generation, shuffled A-F sets and print-ready PDF.
+5. OMR batch upload, image storage, scanner integration, roll/set validation, duplicate and ambiguity review queue.
+6. Unified online/offline results and student result details.
+7. Learning-material upload and class-scoped access.
+8. Security tests, storage policies, real student/staff account tests, deployment and 300-concurrent load test.
+
+## Verification notes
+- The live database contains the academic, question, exam, online-session, offline-OMR, result and material tables listed above; RLS is enabled.
+- Student SELECT access to `public.exam_question_sets` was removed because that table contains an `answer_key` JSON field. Verify student-safe question delivery through a separate projection/RPC before enabling online exams.
+- The live database still needs end-to-end role-policy tests, private answer-key management RPCs, Storage buckets/policies and Auth leaked-password protection.
+- The dashboard module list no longer advertises MCQ Maker. No module is considered complete until its UI, data flow and role-scoped tests are implemented.
