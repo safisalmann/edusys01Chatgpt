@@ -1,5 +1,5 @@
 import {useEffect,useState,type FormEvent} from 'react';
-import {BookOpen,ClipboardList,GraduationCap,LogOut,ShieldCheck,Users,LoaderCircle,Plus,RefreshCw,Upload,FileText} from 'lucide-react';
+import {BookOpen,ClipboardList,GraduationCap,LogOut,Users,LoaderCircle,Plus,RefreshCw,Upload,FileText} from 'lucide-react';
 import type {Session} from '@supabase/supabase-js';
 import {isSupabaseConfigured,supabase} from './lib/supabase';
 import OnlineExam from './components/OnlineExam';
