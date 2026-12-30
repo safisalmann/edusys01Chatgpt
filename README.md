@@ -2,6 +2,11 @@
 
 React + TypeScript + Vite foundation for the coaching-centre education platform.
 
+## Current application features
+- Supabase email/password sign-in, student self-registration, and password reset flow.
+- New self-registered accounts default to pending approval; the profile trigger assigns the student role. Staff accounts are not self-assignable from the public sign-up form.
+- Role-aware staff and student portal shells.
+
 ## Current architecture
 - Frontend: React, TypeScript, Vite
 - Hosting target: Vercel
