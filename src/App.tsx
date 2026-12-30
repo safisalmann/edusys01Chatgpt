@@ -14,9 +14,8 @@ type Profile = {
 
 const modules = [
   { icon: Users, title: 'Student Management', detail: 'Student profiles, class enrollment and academic records', status: 'Next module' },
-  { icon: BookOpen, title: 'Question Bank & Maker', detail: 'MCQ authoring, scientific keyboard, images and JSON import/export', status: 'Source integration pending' },
   { icon: ClipboardList, title: 'Online Examination', detail: 'Timed exams, autosave, submission and evaluation', status: 'Planned' },
-  { icon: ScanLine, title: 'Offline OMR Examination', detail: 'Exam-code batch upload, roll + set detection and review queue', status: 'Scanner integration pending' },
+  { icon: ScanLine, title: 'Offline OMR Examination', detail: 'Exam-code batch upload, roll + set detection and review queue', status: 'Planned' },
   { icon: GraduationCap, title: 'Learning Materials', detail: 'Study resources, solutions and student access', status: 'Planned' },
   { icon: ShieldCheck, title: 'Results & Analytics', detail: 'Online and OMR marks, correct, incorrect and skipped counts', status: 'Planned' }
 ];
