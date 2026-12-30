@@ -70,30 +70,7 @@ using (exists (
   where a.exam_id = exam_questions.exam_id and a.student_id = (select auth.uid())
 ));
 
-create policy "student_read_assigned_question_sets"
-on public.exam_question_sets for select to authenticated
-using (exists (
-  select 1 from public.exam_assignments a
-  where a.exam_id = exam_question_sets.exam_id and a.student_id = (select auth.uid())
-));
-
-create policy "student_read_own_assignments"
-on public.exam_assignments for select to authenticated
-using (student_id = (select auth.uid()));
-
-create policy "student_read_own_sessions"
-on public.exam_sessions for select to authenticated
-using (student_id = (select auth.uid()));
-
-create policy "student_start_own_assigned_session"
-on public.exam_sessions for insert to authenticated
-with check (
-  student_id = (select auth.uid())
-  and exists (
-    select 1 from public.exam_assignments a
-    where a.exam_id = exam_sessions.exam_id and a.student_id = (select auth.uid())
-  )
-);
+-- Intentionally no student SELECT policy on exam_question_sets: answer keys must remain private.
 
 create policy "student_update_own_in_progress_session"
 on public.exam_sessions for update to authenticated
