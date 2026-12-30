@@ -2,37 +2,39 @@
 
 React + TypeScript + Vite application for a coaching-centre education platform.
 
-## Implemented foundation
-- Supabase email/password sign-in, student registration and password reset.
-- New student accounts default to pending approval; staff accounts are not self-assignable.
-- Staff/student workspace with student approval/suspension, class creation, draft exam creation and study-material upload/publishing.
-- Private Supabase Storage buckets and role-scoped storage policies.
-- Academic, question, online exam, offline OMR, result and learning-material database foundation.
+## Current implementation
+- Supabase email/password authentication; student accounts require staff approval.
+- Staff/student portal with student approvals, classes and class enrollment.
+- Private study-material upload, publishing and signed file access.
+- Basic online MCQ question authoring, class assignment, guarded exam publishing, student exam sessions, autosave and server-side grading.
+- Offline JSON import for a limited MCQ schema, four shuffled sets A–D and browser print-to-PDF.
+- OMR image batches linked by the administrator-entered Exam Code, CSV import from the existing Retina OMR grader, server-side grading, manual review and result publication.
+- Student view for published online and offline results.
+- MCQ Maker intentionally excluded.
 
-## Project architecture
+## Stack and target
 - Frontend: React, TypeScript, Vite
 - Hosting target: Vercel
-- Backend/database: Supabase Auth, PostgreSQL, Storage
-- Target: 1,200 students; 300 concurrent online exam users
-- Exam modes: online and offline OMR
-- MCQ Maker: explicitly excluded from this project.
+- Backend: Supabase Auth, PostgreSQL and Storage
+- Scale target: 1,200 students / 300 concurrent exam users (not yet load-tested)
 
-## Security
-- Browser uses only `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`.
-- Never expose Supabase secret/service-role keys in the frontend.
-- Row Level Security is enabled on application tables.
-- Correct-answer data is kept in the private schema; `question_options` does not expose correctness flags.
-- OMR images and study materials are stored in private buckets.
-
-## Local development
+## Setup
 1. Copy `.env.example` to `.env.local`.
 2. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`.
 3. Run `npm install`.
 4. Run `npm run dev`.
 5. Run `npm run build`.
 
-## Vercel
-Use the Vite preset, build command `npm run build`, output directory `dist`, and add the two public Supabase environment variables.
+Vercel build command: `npm run build`; output directory: `dist`. Add both public Supabase environment variables in Vercel.
 
-## Not yet production-ready
-Online exam delivery/grading, offline JSON-to-PDF generation, Retina OMR scanner integration and review workflow, full enrollment and result-detail UI, real-account security testing, physical OMR calibration and 300-concurrent load testing remain outstanding. The common OMR sheet has no QR code; the administrator supplies the exam code when uploading a batch.
+## OMR workflow
+The common OMR sheet has no QR code: it uses roll number, set code and answer bubbles. Admin supplies the Exam Code when creating an image batch. The portal currently consumes the CSV exported by the separately run Retina OMR grader together with the original sheet images; it does not yet run the detector algorithm internally.
+
+## Remaining before production
+- Full rich question bank (images, scientific input, metadata, creative questions, bulk import).
+- Full online question image/solution rendering, detailed result explanations and edge-case exam resume.
+- Complete offline JSON schema compatibility, polished legal/A4 duplex PDF templates and actual OMR sheet generation.
+- In-portal Retina image detection, calibration and real-sheet validation.
+- Auth leaked-password protection, real-user security tests, browser end-to-end tests and 300-user load testing.
+- Verify Vercel environment variables and deployment.
+- GitHub Actions build is configured; wait for a completed successful run before treating the build as verified.
