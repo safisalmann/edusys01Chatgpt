@@ -26,7 +26,7 @@ Last reviewed: 2026-12-30
 1. Online exam delivery: secure question projection, assignment UI, server-side answer validation/grading, autosave/resume, timer enforcement, final submission transaction, published result details.
 2. Offline exam: JSON import contract, A-F shuffled sets, print-ready PDF layout and copy count.
 3. OMR: Retina scanner is not yet integrated into the React portal; no image-to-database processing, exam-code batch flow, review UI, duplicate handling or verified grading.
-4. Student enrollment UI is incomplete; class creation exists but enrollment form/bulk import is still required.
+4. Basic single-student class enrollment UI is present; bulk import, enrollment editing and transfer workflows remain.
 5. Result UI is only a basic listing; detailed result/solution display and safe result access need completion.
 6. Storage policies need tests using real student and staff accounts.
 7. GitHub Actions build has not yet been observed running; no successful CI run is claimed.
